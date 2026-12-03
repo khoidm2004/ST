@@ -32,6 +32,10 @@ function slice(array, start, end) {
   if (end < 0) {
     end += length
   }
+  // Fix: clamp end so slice past array length does not pad with undefined
+  if (end > length) {
+    end = length
+  }
   length = start > end ? 0 : ((end - start) >>> 0)
   start >>>= 0
 

@@ -76,7 +76,9 @@ describe('unit / slice (real deps)', () => {
 
   describe('dense arrays and references', () => {
     test('returns a dense array when input contains holes', () => {
-      const sparse = [1, , 3]
+      // Intentional hole at index 1 (sparse input)
+      const sparse = [1, undefined, 3]
+      delete sparse[1]
 
       const result = slice(sparse)
 

@@ -1,5 +1,6 @@
 
-import filter from '../../src/filter.js'
+import filter from '../../../src/filter.js'
+import { jest } from '@jest/globals'
 
 describe('AI-generated unit tests for filter', () => {
   describe('basic filtering', () => {

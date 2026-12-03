@@ -110,9 +110,21 @@ npm run test:watch
 
 | Script | Command | Purpose |
 |--------|---------|---------|
-| `npm test` | Jest (ESM) | Run all unit tests under `tests/` |
+| `npm run lint` | ESLint | Lint tests + project config (`src/` excluded) |
+| `npm test` | Jest (ESM) | Run all tests under `tests/` |
 | `npm run test:coverage` | Jest + coverage | Tests + `coverage/lcov.info` |
 | `npm run test:watch` | Jest watch | Re-run on file changes |
+
+## CI (GitHub Actions)
+
+On every **push** and **pull_request**, `.github/workflows/ci.yml` runs:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm test`
+4. `npm run test:coverage`
+
+Node 20 on `ubuntu-latest`. Known failing library-defect tests will fail the Test step until those defects are fixed or the suite policy changes.
 
 ## Testing notes
 

@@ -1,3 +1,5 @@
 # composed — errors from multi-module flow suites
 
-Add findings here when `tests/composed/` suites expose defects (file name = flow, e.g. `cartTotal.md`).
+| File | Flow | Confirmed failing tests? | Summary |
+|------|------|--------------------------|---------|
+| [browseAndCart.md](./browseAndCart.md) | browse-and-cart | **Yes** | `chunk` drops pages; `slice` pads `undefined`; `filter` empty → `[[]]` |

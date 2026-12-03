@@ -27,6 +27,8 @@ Placeholder — add one markdown file per module when isolated/mocked suites fin
 
 ## composed/
 
-Placeholder — add one markdown file per composed flow when multi-module suites find issues.
+| File | Flow | Confirmed failing tests? | Summary |
+|------|------|--------------------------|---------|
+| [composed/browseAndCart.md](./composed/browseAndCart.md) | browse-and-cart | **Yes** | `chunk` drops pages; `slice` pads `undefined`; `filter` empty → `[[]]` |
 
 Environment baseline: Node v24.19.0, Darwin, commit `17bce67` (update SHA when re-verified).

@@ -1,5 +1,4 @@
 import chunk from '../../../src/chunk.js'
-import { jest } from '@jest/globals'
 
 describe('chunk.js - AI-assisted test suite', () => {
   describe('Additional chunking behaviour', () => {

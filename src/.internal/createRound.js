@@ -8,8 +8,14 @@
 function createRound(methodName) {
   const func = Math[methodName]
   return (number, precision) => {
-    precision = precision == null ? 0 : (precision >= 0 ? Math.min(precision, 292) : Math.max(precision, -292))
-    if (precision) {
+    number = +number
+    // Fix: truncate fractional precision (e.g. 1.5 → 1); was left as float → NaN
+    precision =
+      precision == null
+        ? 0
+        : Math.min(Math.max(Math.trunc(precision), -292), 292)
+    // Fix: skip e-notation path for ±Infinity/NaN (that path returned NaN)
+    if (precision && Number.isFinite(number)) {
       // Shift with exponential notation to avoid floating-point issues.
       // See [MDN](https://mdn.io/round#Examples) for more details.
       let pair = `${number}e`.split('e')

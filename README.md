@@ -123,8 +123,11 @@ On every **push** and **pull_request**, `.github/workflows/ci.yml` runs:
 2. `npm run lint`
 3. `npm test`
 4. `npm run test:coverage`
+5. Upload `coverage/` as the **coverage-report** Actions artifact (kept 14 days)
 
-Node 20 on `ubuntu-latest`. Known failing library-defect tests will fail the Test step until those defects are fixed or the suite policy changes.
+Download it from the workflow run → **Artifacts**. Open `lcov-report/index.html` locally after unzipping.
+
+Node 20 on `ubuntu-latest`.
 
 ## Testing notes
 

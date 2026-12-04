@@ -51,3 +51,14 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: coverage/lcov.info
+
+      - name: Coveralls link
+        if: success()
+        run: |
+          {
+            echo "## Coverage"
+            echo ""
+            echo "- [Coveralls dashboard](https://coveralls.io/github/${{ github.repository }})"
+            echo "- [This commit on Coveralls](https://coveralls.io/builds/${{ github.sha }})"
+            echo "- Downloadable report: **Artifacts** → \`coverage-report\` → \`lcov-report/index.html\`"
+          } >> "$GITHUB_STEP_SUMMARY"

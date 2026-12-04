@@ -44,3 +44,10 @@ jobs:
           path: coverage/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Upload to Coveralls
+        if: success()
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info

@@ -122,10 +122,13 @@ On every **push** and **pull_request**, `.github/workflows/ci.yml` runs:
 1. `npm ci`
 2. `npm run lint`
 3. `npm test`
-4. `npm run test:coverage`
+4. `npm run test:coverage` — Jest writes `coverage/lcov.info` and the HTML report
 5. Upload `coverage/` as the **coverage-report** Actions artifact (kept 14 days)
+6. Upload `coverage/lcov.info` to **Coveralls** when the coverage step succeeds
 
-Download it from the workflow run → **Artifacts**. Open `lcov-report/index.html` locally after unzipping.
+Jest still generates the report. The artifact is the downloadable copy (workflow run → **Artifacts** → open `lcov-report/index.html`). Coveralls hosts the same lcov file at [coveralls.io](https://coveralls.io) so you can open coverage in a browser. No extra npm package is required.
+
+Enable the repository on Coveralls (sign in with GitHub and add this repo) before the first upload. A public repo uses `GITHUB_TOKEN`. A private repo also needs the `COVERALLS_REPO_TOKEN` secret.
 
 Node 20 on `ubuntu-latest`.
 

@@ -1,4 +1,4 @@
-# Errors / findings — `toNumber`
+# Risks — `toNumber`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/toNumber.test.js` |
 | Environment | Node v24.19.0, macOS (Darwin), commit `17bce67` |
 | Status | No failing JSDoc-example cases; findings below are behavioral risks for the store |
+| Category | **Risk** |
 
 ---
 

@@ -21,4 +21,4 @@ Suite naming: `describe('unit / <module> (real deps)', …)`.
 
 Top-10 from Test Plan §4.4: `toNumber`, `add`, `reduce`, `filter`, `ceil`, `chunk`, `isEmpty`, `every`, `get`, `slice`.
 
-Defects found here are logged under `documentation/Error_Found/unit/`.
+Defects found here are logged under `documentation/Error_Found/bugs/` and `documentation/Error_Found/risks/`.

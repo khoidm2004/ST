@@ -1,4 +1,4 @@
-# Errors --- `chunk`
+# Bugs — `chunk`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/chunk_noAI.test.js`, `tests/unit/chunk_withAI.test.js` |
 | Environment | Node v24.13.1, Microsoft Windows 10, commit `2bd9250` |
 | Status | Confirmed by failing unit tests; reported at the public `chunk` API |
+| Category | **Bug** |
 
 ------------------------------------------------------------------------
 

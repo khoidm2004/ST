@@ -1,34 +1,37 @@
 # Error findings (Group 85)
 
-Findings are grouped the same way as the test tree, so each suite style has a matching place for defects.
+Findings are split into **bugs** (wrong vs JSDoc / intended API) and **risks** (tests may pass; unsafe for the store if misused).
 
 ```
 Error_Found/
-├── unit/        ← from tests/unit (real-deps suites) — current findings
-├── isolated/    ← from tests/isolated (mocked suites) — later
-└── composed/    ← from tests/composed (multi-module flows) — later
+├── bugs/          ← confirmed library defects
+│   ├── unit/
+│   └── composed/
+└── risks/         ← behavioral / money / misuse risks
+    └── unit/
 ```
 
 Severity / priority follow Test Plan §7.3.
 
-## unit/
+## Bugs
 
-| File | Module | Confirmed failing tests? | Summary |
-|------|--------|--------------------------|---------|
-| [unit/filter.md](./unit/filter.md) | `filter` | **Yes** (4) | Empty results return `[[]]` |
-| [unit/ceil.md](./unit/ceil.md) | `ceil` | **Yes** (3) + money risk | Bad precision / Infinity → `NaN`; float ceil overcharge |
-| [unit/toNumber.md](./unit/toNumber.md) | `toNumber` | No (risks) | Blank → `0`; comma decimals; null-proto throw |
-| [unit/add.md](./unit/add.md) | `add` | No (risks) | String concat; `0.1+0.2` float |
-| [unit/reduce.md](./unit/reduce.md) | `reduce` | No (risks) | Explicit `undefined` seed; empty → `undefined` |
+| File | Module / flow | Summary |
+|------|---------------|---------|
+| [bugs/unit/filter.md](./bugs/unit/filter.md) | `filter` | Empty results return `[[]]` |
+| [bugs/unit/chunk.md](./bugs/unit/chunk.md) | `chunk` | Earlier pages overwritten (`resIndex`) |
+| [bugs/unit/ceil.md](./bugs/unit/ceil.md) | `ceil` | Fractional precision / ±Infinity → `NaN` |
+| [bugs/composed/browseAndCart.md](./bugs/composed/browseAndCart.md) | browse-and-cart | Integration impact of `chunk` / `slice` / `filter` |
 
-## isolated/
+## Risks
 
-Placeholder — add one markdown file per module when isolated/mocked suites find issues.
+| File | Module | Summary |
+|------|--------|---------|
+| [risks/unit/toNumber.md](./risks/unit/toNumber.md) | `toNumber` | Blank → `0`; comma decimals; null-proto throw |
+| [risks/unit/add.md](./risks/unit/add.md) | `add` | String concat; `0.1+0.2` float |
+| [risks/unit/reduce.md](./risks/unit/reduce.md) | `reduce` | Explicit `undefined` seed; empty → `undefined` |
+| [risks/unit/ceil.md](./risks/unit/ceil.md) | `ceil` | Float noise → `ceil(..., 2)` overcharges by 1 cent |
 
-## composed/
-
-| File | Flow | Confirmed failing tests? | Summary |
-|------|------|--------------------------|---------|
-| [composed/browseAndCart.md](./composed/browseAndCart.md) | browse-and-cart | **Yes** | `chunk` drops pages; `slice` pads `undefined`; `filter` empty → `[[]]` |
+**Bug** = failing oracle / broken public behavior.  
+**Risk** = current behavior may be Lodash-like or intentional; still dangerous in Scenarios A–C.
 
 Environment baseline: Node v24.19.0, Darwin, commit `17bce67` (update SHA when re-verified).

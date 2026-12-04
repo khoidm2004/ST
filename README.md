@@ -25,10 +25,9 @@ The repository ships an abandoned ES-module utility library under `src/` (public
 ├── documentation/
 │   ├── Test_Plan/
 │   │   └── 85_154863436_150549628_2026.pdf   # Group 85 test plan
-│   └── Error_Found/                           # Defects / risks (mirrors test styles)
-│       ├── unit/
-│       ├── isolated/
-│       └── composed/
+│   └── Error_Found/                           # Findings split by type
+│       ├── bugs/                              # Confirmed library defects
+│       └── risks/                             # Store misuse / money risks
 ├── src/                                       # System under test (SUT)
 │   ├── *.js                                   # Public utility modules (ESM)
 │   └── .internal/                             # Internal helpers — do not unit-test

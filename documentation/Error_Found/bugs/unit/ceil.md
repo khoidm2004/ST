@@ -1,4 +1,4 @@
-# Errors — `ceil`
+# Bugs — `ceil`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/ceil.test.js` |
 | Environment | Node v24.19.0, macOS (Darwin), commit `17bce67` |
 | Status | Confirmed by failing unit tests; reported at the public `ceil` API (§5.2) |
+| Category | **Bug** — result disagrees with JSDoc / Lodash-compatible expected behavior |
 
 ---
 
@@ -72,34 +73,4 @@ Rare for product prices; still breaks §8.4 “cover NaN / Infinity” expectati
 - `tests/unit/ceil.test.js` → `Infinity with precision stays Infinity`
 - `tests/unit/ceil.test.js` → `-Infinity with precision stays -Infinity`
 
----
-
-## ERR-CEIL-03 — Float noise rounded up overcharges by one cent (behavior risk)
-
-| Field | Detail |
-|-------|--------|
-| Function | `ceil(number, precision)` (often after `add`) |
-| Severity | **S1** Critical if used for money display/charge — wrong total |
-| Priority | **P2** |
-| Type | Behavioral / IEEE-754 interaction (not a JSDoc mismatch; document as money risk) |
-
-### Steps / inputs
-
-`ceil(0.30000000000000004, 2)`  
-(equivalent to `ceil(add(0.1, 0.2), 2)` when those amounts are summed first)
-
-### Expected (business / Scenario B)
-
-Prefer `0.30` for two-decimal money, or a banker’s / half-up monetary round — not a silent +0.01 from binary float residue.
-
-### Actual
-
-`0.31`
-
-### Scenario impact
-
-**Scenario B** (cart total): rounding *up* float noise can overcharge by €0.01 (or equivalent).
-
-### Reproducing test
-
-- `tests/unit/ceil.test.js` → `float noise is rounded up: ceil(0.30000000000000004, 2) => 0.31`
+See also money **risk**: [risks/unit/ceil.md](../../risks/unit/ceil.md) (ERR-CEIL-03).

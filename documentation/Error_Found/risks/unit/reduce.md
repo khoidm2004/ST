@@ -1,4 +1,4 @@
-# Errors / findings — `reduce`
+# Risks — `reduce`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/reduce.test.js` |
 | Environment | Node v24.19.0, macOS (Darwin), commit `17bce67` |
 | Status | JSDoc examples pass; findings are misuse / edge risks for cart totals |
+| Category | **Risk** |
 
 ---
 

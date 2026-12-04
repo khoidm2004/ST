@@ -12,7 +12,7 @@ import ceil from '../../src/ceil.js'
 /**
  * Scenario A + B style flow: filter catalog → paginate → build cart → money total.
  * Public modules only; real deps (no mocks).
- * Expectations follow intended store behavior / JSDoc; failures map to Error_Found/composed.
+ * Expectations follow intended store behavior / JSDoc; failures map to Error_Found/bugs/composed.
  */
 const catalog = [
   { id: 1, name: 'Bread', producer: 'A', price: '2.50', qty: '2' },

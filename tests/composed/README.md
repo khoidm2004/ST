@@ -8,4 +8,4 @@ Suite naming: `describe('composed / <flow> (<modules>)', …)`.
 |-------|--------------------|---------------------|--------|
 | `browseAndCart.test.js` | `filter`, `chunk`, `slice`, `get`, `toNumber`, `every`, `isEmpty`, `reduce`, `add`, `ceil` | each module’s normal deps | Scenario A search/paginate + Scenario B cart total |
 
-Defects found here are logged under `documentation/Error_Found/composed/`.
+Defects found here are logged under `documentation/Error_Found/bugs/` (and risks when applicable).

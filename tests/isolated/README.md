@@ -13,4 +13,4 @@ Suite naming: `describe('isolated / <module> (<deps> stubbed)', …)`.
 
 Uses Jest ESM `jest.unstable_mockModule` + `jest.resetModules()` per test.
 
-Defects found here are logged under `documentation/Error_Found/isolated/`.
+Defects found here are logged under `documentation/Error_Found/bugs/` and `documentation/Error_Found/risks/`.

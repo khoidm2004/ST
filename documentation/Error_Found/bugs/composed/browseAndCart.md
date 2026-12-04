@@ -1,4 +1,4 @@
-# Errors — composed / browse-and-cart
+# Bugs — composed / browse-and-cart
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Modules | `filter`, `chunk`, `slice`, `get`, `toNumber`, `every`, `isEmpty`, `reduce`, `add`, `ceil` |
 | Environment | Node (local), macOS |
 | Status | Confirmed by failing composed tests |
+| Category | **Bug** |
 
 Integration impact of library defects on Scenarios A–B.
 
@@ -94,4 +95,4 @@ Last catalog page / cart built from a page can include invalid `undefined` lines
 
 - `empty producer filter yields no usable products`
 
-See also `documentation/Error_Found/unit/filter.md`.
+See also [bugs/unit/filter.md](../unit/filter.md).

@@ -1,4 +1,4 @@
-# Errors — `filter`
+# Bugs — `filter`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/filter.test.js` |
 | Environment | Node v24.19.0, macOS (Darwin), commit `17bce67` |
 | Status | Confirmed by failing unit tests (UT-F-04, UT-F-06, UT-F-07) |
+| Category | **Bug** |
 
 ---
 

@@ -1,4 +1,4 @@
-# Errors / findings — `add`
+# Risks — `add`
 
 | Field | Value |
 |-------|--------|
@@ -6,6 +6,7 @@
 | Tests | `tests/unit/add.test.js` |
 | Environment | Node v24.19.0, macOS (Darwin), commit `17bce67` |
 | Status | JSDoc example `add(6, 4) => 10` passes; findings are contract / money risks |
+| Category | **Risk** |
 
 ---
 

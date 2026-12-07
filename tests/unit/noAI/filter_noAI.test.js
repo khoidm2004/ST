@@ -1,4 +1,4 @@
-import filter from '../../src/filter.js'
+import filter from '../../../src/filter.js'
 
 /**
  * Expectations follow JSDoc + Test Plan §9.2 (UT-F-*).

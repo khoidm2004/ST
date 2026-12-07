@@ -1,4 +1,4 @@
-import chunk from '../../src/chunk.js'
+import chunk from '../../../src/chunk.js'
 
 // UT-C-01 Even pages
 test('should split even arrays correctly', () => {
